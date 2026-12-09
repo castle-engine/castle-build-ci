@@ -31,7 +31,7 @@ fi
 if command -v choco > /dev/null 2>&1; then
   echo "Installing Windows dependencies"
   # --no-progress avoids too verbose progress output in CI logs.
-  choco install --no-progress wget
+  choco install --no-progress wget unzip
 fi
 
 if command -v brew > /dev/null 2>&1; then
