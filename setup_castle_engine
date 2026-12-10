@@ -141,7 +141,9 @@ do_parse_arguments()
       # Raspberry Pi 64 reports aarch64 .
       # macOS on Apple Silicon reports arm64 .
       aarch64|arm64) CPU='aarch64' ;;
-      armv7l) CPU='arm' ;;
+      # 32-bit Arm. armv8l is reported by a 32-bit userland on a 64-bit Arm
+      # kernel (e.g. 32-bit Raspberry Pi OS chroot on an Arm64 CI runner).
+      armv7l|armv8l) CPU='arm' ;;
       *)
         echo "Unknown CPU: $(uname -m)"
         exit 1
